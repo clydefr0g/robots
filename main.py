@@ -1,4 +1,5 @@
 from lib.robot import Robot
+from lib.command import CommandSetV2, CommandSet
 from lib.terrain import Terrain
 
 
@@ -60,7 +61,8 @@ def main():
         commands = input(COMMANDS_PROMT)
         validate_command_string(commands)
         while commands.upper() != 'EXIT':
-            r.instruct(commands)
+            command_set = CommandSet(r, commands).execute()
+            # r.instruct(commands)
             print("Rover status:", r)
             commands = input(COMMANDS_PROMT)
         fleet.append(r)

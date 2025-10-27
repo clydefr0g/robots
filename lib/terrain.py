@@ -51,6 +51,7 @@ class Terrain:
                 denied_directions.append('W')
             if x == self.width - 1:
                 denied_directions.append('E')
+        
         return denied_directions
     
 
